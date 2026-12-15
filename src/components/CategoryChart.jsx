@@ -40,9 +40,14 @@ export default function CategoryChart({ transactions, theme }) {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "right",
-        labels: { color: theme === "dark" ? "#e6efed" : "#1d2b2a" },
-      },
+  position: "right",
+  labels: {
+    color: theme === "dark" ? "#e6efed" : "#1d2b2a",
+    font: { size: 14 },
+    padding: 16,
+    boxWidth: 18,
+  },
+},
       tooltip: {
         callbacks: { label: (ctx) => ` ${ctx.label}: ${rupee(ctx.parsed)}` },
       },

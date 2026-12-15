@@ -15,7 +15,10 @@ export default function TransactionForm({ editing, onSave, onCancel }) {
   );
   const [error, setError] = useState("");
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+ const handleChange = (e) => {
+  setError("");
+  setForm({ ...form, [e.target.name]: e.target.value });
+};
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -55,7 +58,7 @@ export default function TransactionForm({ editing, onSave, onCancel }) {
           </button>
         )}
       </form>
-      <p className="error">{error}</p>
+      {error && <p className="error">{error}</p>}
     </section>
   );
 }
